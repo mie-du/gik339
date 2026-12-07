@@ -1,6 +1,8 @@
 console.log('Hej från node.js');
 const express = require('express');
-const sqlite3 = require('sqlite3').verbose();
+const Database = require('better-sqlite3');
+
+const db = new Database('tasks.db');
 
 const server = express();
 
