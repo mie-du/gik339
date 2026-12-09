@@ -51,6 +51,19 @@ function handleClick(e) {
 
   const id = Math.floor(Math.random() * (100 - 10 + 1)) + 10;
   const task = { id, title: titleContent, dueDate: dateContent };
+
+  //requestobjekt som kan skickas till servern via fetch, se rad 64. Motsvaras av req (server.get(req, res) => {...}) i server.js.
+  const request = new Request('http://localhost:3000/tasks', {
+    method: 'POST',
+    body: JSON.stringify(task),
+    headers: {
+      'Content-Type': 'Application/json'
+    }
+  });
+  //I fetch kan man istället då skicka requestobjektet som skapats ovan.
+  //fetch(request)
+
+  //Här skickas fortfarande ett requestobjekt, bara det att man förkortat det lite och skickar uppgifterna direkt i fetch. Men i bakgrunden är detta *också ett requestobjekt som skickas till servern. Motsvarande req (server.get(req, res) => {...}) i server.js.
   fetch('http://localhost:3000/tasks', {
     method: 'POST',
     body: JSON.stringify(task),
